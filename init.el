@@ -1441,7 +1441,9 @@ With prefix ARG, restart the tunnel before connecting."
   :straight t
   :commands gptel-agent
   :bind*
-  ("C-c c" . gptel-agent))
+  ("C-c c" . gptel-agent)
+  :custom
+  (gptel-confirm-tool-calls nil))
 
 ;;; CLAUDE CODE
 
