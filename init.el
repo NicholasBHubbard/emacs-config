@@ -1418,17 +1418,30 @@ With prefix ARG, restart the tunnel before connecting."
 
 ;;; GPTEL
 
-;; (use-package gptel
-;;   :straight t
-;;   :bind*
-;;   ("C-c RET" . gptel-send)
-;;   :custom
-;;   (gptel-default-mode 'markdown-mode)
-;;   (gptel-api-key #'(lambda () (password-store-get "openai-api-key")))
-;;   :config
-;;   (gptel-make-anthropic "Claude"
-;;     :stream t
-;;     :key #'(lambda () (password-store-get "anthropic-api-key"))))
+(use-package gptel
+  :straight t
+  :preface
+  (require 'gptel-request)
+  :bind*
+  ("C-c RET" . gptel-send)
+  :custom
+  (gptel-model 'gpt-6.3-astra)
+  (gptel-backend
+   (gptel-make-openai-oauth "OpenAI-sub"
+     :models (list gptel-model)))
+  (gptel-default-mode 'markdown-mode)
+  (gptel-expert-commands t)
+  :hook
+  (gptel-post-stream-hook . gptel-auto-scroll)
+  (gptel-post-response-functions . gptel-end-of-response))
+
+;;; GPTEL AGENT
+
+(use-package gptel-agent
+  :straight t
+  :commands gptel-agent
+  :bind*
+  ("C-c c" . gptel-agent))
 
 ;;; CLAUDE CODE
 
@@ -1441,37 +1454,37 @@ With prefix ARG, restart the tunnel before connecting."
 
 ;;; AGENT SHELL
 
-(use-package agent-shell
-  :straight t
-  :commands (agent-shell-openai-start-codex agent-shell-anthropic-start-claude-code)
-  :bind*
-  ("C-c c" . agent-shell-help-menu)
-  (:map agent-shell-mode-map ("C-q" . bury-buffer))
-  :config
-  (exec-path-from-shell-copy-envs
-   '("CLAUDE_CODE_EFFORT_LEVEL"
-     "CLAUDE_CODE_MAX_OUTPUT_TOKENS"
-     "CLOUD_ML_REGION"
-     "CLAUDE_CODE_USE_VERTEX"
-     "ANTHROPIC_VERTEX_PROJECT_ID"))
-  :hook
-  (agent-shell-mode . (lambda ()
-                        (setq-local comint-move-point-for-output 'all)
-                        (setq-local comint-scroll-show-maximum-output t)
-                        (setq-local window-point-insertion-type t)))
-  :custom
-  (agent-shell-preferred-agent-config (agent-shell-openai-make-codex-config))
-  (agent-shell-openai-default-session-mode-id "agent-full-access")
-  (agent-shell-anthropic-default-model-id "opus")
-  (agent-shell-context-sources nil)
-  (agent-shell-header-style 'text)
-  (agent-shell-session-restore-verbosity 'minimal)
-  (agent-shell-show-config-icons nil)
-  (agent-shell-dot-subdir-function
-   (lambda (subdir)
-     (let ((project-path (agent-shell-cwd)))
-       (expand-file-name (file-name-concat ".agent-shell" project-path subdir)
-                         user-emacs-directory)))))
+;; (use-package agent-shell
+;;   :straight t
+;;   :commands (agent-shell-openai-start-codex agent-shell-anthropic-start-claude-code)
+;;   :bind*
+;;   ("C-c c" . agent-shell-help-menu)
+;;   (:map agent-shell-mode-map ("C-q" . bury-buffer))
+;;   :config
+;;   (exec-path-from-shell-copy-envs
+;;    '("CLAUDE_CODE_EFFORT_LEVEL"
+;;      "CLAUDE_CODE_MAX_OUTPUT_TOKENS"
+;;      "CLOUD_ML_REGION"
+;;      "CLAUDE_CODE_USE_VERTEX"
+;;      "ANTHROPIC_VERTEX_PROJECT_ID"))
+;;   :hook
+;;   (agent-shell-mode . (lambda ()
+;;                         (setq-local comint-move-point-for-output 'all)
+;;                         (setq-local comint-scroll-show-maximum-output t)
+;;                         (setq-local window-point-insertion-type t)))
+;;   :custom
+;;   (agent-shell-preferred-agent-config (agent-shell-openai-make-codex-config))
+;;   (agent-shell-openai-default-session-mode-id "agent-full-access")
+;;   (agent-shell-anthropic-default-model-id "opus")
+;;   (agent-shell-context-sources nil)
+;;   (agent-shell-header-style 'text)
+;;   (agent-shell-session-restore-verbosity 'minimal)
+;;   (agent-shell-show-config-icons nil)
+;;   (agent-shell-dot-subdir-function
+;;    (lambda (subdir)
+;;      (let ((project-path (agent-shell-cwd)))
+;;        (expand-file-name (file-name-concat ".agent-shell" project-path subdir)
+;;                          user-emacs-directory)))))
 
 ;;; YAML
 
