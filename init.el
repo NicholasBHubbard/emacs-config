@@ -415,6 +415,7 @@
   (project-compilation-buffer-name-function #'project-prefixed-buffer-name)
   (project-switch-commands #'project-prefix-or-any-command)
   :config
+  (setq project-vc-backend-markers-alist nil)
   (setq project-kill-buffer-conditions
         (cl-substitute
          #'(lambda (buf)
@@ -1428,12 +1429,10 @@ With prefix ARG, restart the tunnel before connecting."
   :custom
   (gptel-model 'gpt-6.3-astra)
   (gptel-backend
-   (gptel-make-openai-oauth "OpenAI-sub"
-     :models (list gptel-model)))
+   (gptel-make-openai-oauth "OpenAI-sub" :models (list gptel-model)))
   (gptel-default-mode 'markdown-mode)
   (gptel-expert-commands t)
   :hook
-  (gptel-post-stream-hook . gptel-auto-scroll)
   (gptel-post-response-functions . gptel-end-of-response))
 
 ;;; GPTEL AGENT
@@ -1445,15 +1444,6 @@ With prefix ARG, restart the tunnel before connecting."
   ("C-c c" . gptel-agent)
   :custom
   (gptel-confirm-tool-calls nil))
-
-;;; CLAUDE CODE
-
-;; (use-package claude-code
-;;   :straight t
-;;   :bind*
-;;   ("C-c c" . claude-code-transient)
-;;   :custom
-;;   (claude-code-terminal-backend 'eat))
 
 ;;; AGENT SHELL
 
