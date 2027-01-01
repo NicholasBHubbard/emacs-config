@@ -886,6 +886,12 @@ With prefix ARG, restart the tunnel before connecting."
   :straight t
   :commands git-timemachine)
 
+;;; CODE REVIEW
+
+(use-package code-review
+  :straight t
+  :commands code-review-start)
+
 ;;; DIFF HL
 
 (use-package diff-hl
@@ -1420,30 +1426,39 @@ With prefix ARG, restart the tunnel before connecting."
 
 ;;; GPTEL
 
-(use-package gptel
-  :straight t
-  :preface
-  (require 'gptel-request)
-  :bind*
-  ("C-c RET" . gptel-send)
-  :custom
-  (gptel-model 'gpt-6.3-astra)
-  (gptel-backend
-   (gptel-make-openai-oauth "OpenAI-sub" :models (list gptel-model)))
-  (gptel-default-mode 'markdown-mode)
-  (gptel-expert-commands t)
-  :hook
-  (gptel-post-response-functions . gptel-end-of-response))
+;; (use-package gptel
+;;   :straight t
+;;   :preface
+;;   (require 'gptel-request)
+;;   :bind*
+;;   ("C-c RET" . gptel-send)
+;;   :custom
+;;   (gptel-model 'gpt-6.3-astra)
+;;   (gptel-backend
+;;    (gptel-make-openai-oauth "OpenAI-sub" :models (list gptel-model)))
+;;   (gptel-default-mode 'markdown-mode)
+;;   (gptel-expert-commands t)
+;;   :hook
+;;   (gptel-post-response-functions . gptel-end-of-response))
 
 ;;; GPTEL AGENT
 
-(use-package gptel-agent
-  :straight t
-  :commands gptel-agent
+;; (use-package gptel-agent
+;;   :straight t
+;;   :commands gptel-agent
+;;   :bind*
+;;   ("C-c c" . gptel-agent)
+;;   :custom
+;;   (gptel-confirm-tool-calls nil))
+
+;;; CODEX IDE
+
+(use-package codex-ide
+  :straight (:type git :host github :repo "dgillis/emacs-codex-ide")
   :bind*
-  ("C-c c" . gptel-agent)
+  ("C-c C-;" . codex-ide-menu)
   :custom
-  (gptel-confirm-tool-calls nil))
+  (codex-ide-reasoning-effort "high"))
 
 ;;; AGENT SHELL
 
