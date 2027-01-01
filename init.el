@@ -886,11 +886,11 @@ With prefix ARG, restart the tunnel before connecting."
   :straight t
   :commands git-timemachine)
 
-;;; CODE REVIEW
+;;; FORGE
 
-(use-package code-review
+(use-package forge
   :straight t
-  :commands code-review-start)
+  :after magit)
 
 ;;; DIFF HL
 
