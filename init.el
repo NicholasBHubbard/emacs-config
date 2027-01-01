@@ -467,7 +467,7 @@
   :custom
   (auth-source-debug nil)
   (auth-source-do-cache nil)
-  (auth-sources '(password-store "~/.authinfo.json.gpg"))
+  (auth-sources '(password-store "~/.authinfo.json.gpg" "~/.authinfo.gpg"))
   :config
   (auth-source-pass-enable))
 
